@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "झारखंड सखी मंडल (JSLPS) प्रो पासबुक",
+  "short_name": "सखी पासबुक",
+  "description": "सखी मंडल डिजिटल पासबुक — बचत, ऋण, बीज वितरण, बैठक रजिस्टर। ऑफ़लाइन भी चलता है।",
+  "lang": "hi",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f0f6f3",
+  "theme_color": "#f0f6f3",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "साप्ताहिक बैठक", "url": "./index.html#batch", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "व्यक्तिगत पासबुक", "url": "./index.html#passbook", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
