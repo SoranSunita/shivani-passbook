@@ -348,6 +348,27 @@
         :is(main, [id$="Modal"]) :is(div, tr, th, td, thead, tfoot, form, section, details, summary):is([class~="bg-slate-50"],[class*="bg-slate-50/"],[class~="bg-slate-100"],[class~="bg-emerald-50"],[class*="bg-emerald-50/"],[class~="bg-emerald-100"],[class~="bg-lime-50"],[class*="bg-lime-50/"],[class~="bg-lime-100"],[class~="bg-rose-50"],[class*="bg-rose-50/"],[class~="bg-rose-100"],[class~="bg-blue-50"],[class*="bg-blue-50/"],[class~="bg-blue-100"],[class~="bg-amber-50"],[class*="bg-amber-50/"],[class~="bg-amber-100"],[class~="bg-teal-50"],[class*="bg-teal-50/"],[class~="bg-teal-100"],[class~="bg-orange-50"],[class*="bg-orange-50/"],[class~="bg-orange-100"],[class~="bg-gray-50"],[class*="bg-gray-50/"],[class~="bg-gray-100"],[class~="bg-green-50"],[class*="bg-green-50/"],[class~="bg-green-100"],[class~="bg-indigo-50"],[class*="bg-indigo-50/"],[class~="bg-indigo-100"],[class~="bg-sky-50"],[class*="bg-sky-50/"],[class~="bg-sky-100"],[class~="bg-cyan-50"],[class*="bg-cyan-50/"],[class~="bg-cyan-100"],[class~="bg-yellow-50"],[class*="bg-yellow-50/"],[class~="bg-yellow-100"],[class~="bg-red-50"],[class*="bg-red-50/"],[class~="bg-red-100"]):not(.v3-overdue):not(.v3-p):not(.v3-a) { background: transparent !important; }
         /* अंदर के बटन अब हर जगह दिखें */
         :is(main, [id$="Modal"], #backupBanner) :is(button, label)[class*="bg-"]:not(.tab-btn):not(.v3-cell) { background: transparent !important; color: var(--k) !important; border: 1px solid rgba(var(--t), .55) !important; box-shadow: none !important; }
+        /* ===== v1.9: प्रोफेशनल बटन, कटना ठीक, स्क्रॉल ===== */
+        #v4Actions { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 8px !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; padding: 10px 0 4px !important; }
+        #v4Actions > :is(button, label) { flex: 0 0 auto !important; min-height: 36px !important; height: 36px; padding: 0 14px !important; font-size: 13px !important; font-weight: 600 !important; border-radius: 10px !important; display: inline-flex !important; align-items: center; gap: 6px; line-height: 1; }
+        #v4Actions > .hidden { display: none !important; }
+        header .v3-gbtn, header .v3-gsel { min-height: 34px; font-size: 13px !important; border-radius: 10px !important; }
+        @media (max-width: 767px) {
+            #v4Actions { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto !important; padding-bottom: 8px !important; scrollbar-width: thin !important; }
+            #v4Actions::-webkit-scrollbar { display: block !important; height: 5px; }
+            #v4Actions > :is(button, label) { height: 34px; font-size: 12.5px !important; padding: 0 12px !important; }
+        }
+        #v4TabBar .v19-wrap { max-width: 80rem; margin: 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 8px; }
+        #v4TabBar nav { flex: 1 1 auto; min-width: 0; justify-content: flex-start !important; overflow-x: auto !important; scrollbar-width: thin !important; scrollbar-color: rgba(5,150,105,.55) transparent !important; padding: 8px 4px 6px !important; scroll-behavior: smooth; }
+        #v4TabBar nav::-webkit-scrollbar { display: block !important; height: 5px; }
+        #v4TabBar nav::-webkit-scrollbar-thumb { background: rgba(5,150,105,.55); border-radius: 99px; }
+        #v4TabBar .tab-btn { flex: 0 0 auto !important; height: 38px; padding: 0 14px !important; font-size: 13px !important; border-radius: 10px !important; }
+        .v19-arrow { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(15,23,42,.15); background: #fff; color: #065f46; font-size: 18px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(15,23,42,.12); cursor: pointer; }
+        #groupSwitcher { max-width: min(260px, 100%); text-overflow: ellipsis; }
+        div:has(> #groupSwitcher) { flex-wrap: wrap !important; justify-content: center !important; max-width: 100%; row-gap: 6px; }
+        @media (min-width: 1024px) { div:has(> #groupSwitcher) { justify-content: center !important; } }
+        .v19-arrow[disabled] { opacity: .3; cursor: default; }
+        @media print { .v19-arrow { display: none !important; } }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
@@ -4461,7 +4482,7 @@
   const CK = 'shivani_sync_cfg';
   const POLL_MS = 8000;
   let cfg = { url: '', groups: {} };
-  const DEFAULT_SYNC_URL = 'https://shgapp.pages.dev'; // चाहें तो यहाँ अपना Worker URL लिख दें, सभी फ़ोन में अपने-आप भर जाएगा
+  const DEFAULT_SYNC_URL = 'https://shgapps.pages.dev'; // चाहें तो यहाँ अपना Worker URL लिख दें, सभी फ़ोन में अपने-आप भर जाएगा
   async function autoUrl() {
     if (cfg.url) return;
     if (DEFAULT_SYNC_URL) { cfg.url = DEFAULT_SYNC_URL; saveCfg(); renderPanel(); return; }
@@ -4626,5 +4647,27 @@
 })();
 
     </script>
+<script>
+/* ===== v1.9: टैब बार में ‹ › तीर और माउस-व्हील से स्क्रॉल ===== */
+(function(){
+  function setup(){
+    var bar=document.getElementById('v4TabBar'); if(!bar) return false;
+    var nav=bar.querySelector('nav'); if(!nav||bar.querySelector('.v19-wrap')) return !!nav;
+    var wrap=document.createElement('div'); wrap.className='v19-wrap';
+    var L=document.createElement('button'), R=document.createElement('button');
+    L.type=R.type='button'; L.className=R.className='v19-arrow'; L.textContent='‹'; R.textContent='›';
+    L.setAttribute('aria-label','पीछे'); R.setAttribute('aria-label','आगे');
+    nav.parentNode.insertBefore(wrap,nav); wrap.appendChild(L); wrap.appendChild(nav); wrap.appendChild(R);
+    function upd(){ var m=nav.scrollWidth-nav.clientWidth; var show=m>4; L.style.display=R.style.display=show?'':'none'; L.disabled=nav.scrollLeft<=2; R.disabled=nav.scrollLeft>=m-2; }
+    L.onclick=function(){ nav.scrollBy({left:-nav.clientWidth*0.7}); };
+    R.onclick=function(){ nav.scrollBy({left:nav.clientWidth*0.7}); };
+    nav.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd);
+    nav.addEventListener('wheel',function(e){ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&nav.scrollWidth>nav.clientWidth){ nav.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
+    nav.addEventListener('click',function(e){ var b=e.target.closest('.tab-btn'); if(b) b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); });
+    setTimeout(upd,50); setTimeout(upd,600); return true;
+  }
+  if(!setup()){ document.addEventListener('DOMContentLoaded',setup); var n=0,t=setInterval(function(){ if(setup()||++n>40) clearInterval(t); },250); }
+})();
+</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* SHIVANI पासबुक — ऑफ़लाइन सर्विस वर्कर */
-const CACHE = 'shivani-passbook-v1.7';
+const CACHE = 'shivani-passbook-v1.9';
 const ASSETS = ['./', './fonts/2f24f67a85.woff2', './fonts/b23314ac4a.woff2', './fonts/e740306f02.woff2', './fonts/noto-devanagari.css', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './index.html', './lib/html2canvas.min.js', './lib/jspdf.umd.min.js', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
