@@ -1,0 +1,7 @@
+SHIVANI Passbook v2.0 - ek click update
+
+1. Is zip ko D:\PROJECT\SHGAPPS mein extract karein.
+   "Replace / Badlein" poochhe to "Replace all" chunein.
+2. push.bat par double-click karein.
+3. "HO GAYA!" aaye to 1-2 minute baad https://shgapps.pages.dev kholein.
+4. Laal error aaye to uska photo bhejein.

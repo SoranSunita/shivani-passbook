@@ -1,0 +1,8 @@
+SHIVANI Passbook v2.0 - Site update (2 files)
+
+1. GitHub par SoranSunita account se sign in rahiye.
+2. Ye link kholiye:
+   https://github.com/SoranSunita/shivani-passbook/upload/main/public
+3. Is folder ki index.html aur sw.js dono files ko us page par drag karke chhod dijiye.
+4. Neeche "Commit changes" dabaiye.
+5. 1-2 minute baad https://shgapps.pages.dev kholiye. App ek baar band karke dobara kholein.
