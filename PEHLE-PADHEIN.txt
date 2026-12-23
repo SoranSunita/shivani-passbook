@@ -1,4 +1,4 @@
-SHIVANI Passbook v2.0 - ek click update
+SHIVANI Passbook v2.1 - ek click update
 
 1. Is zip ko D:\PROJECT\SHGAPPS mein extract karein.
    "Replace / Badlein" poochhe to "Replace all" chunein.
