@@ -1,0 +1,47 @@
+// SHIVANI Passbook — Admin PIN रीसेट Email OTP
+// यह कोड script.google.com पर soransunita98@gmail.com से चलाएँ।
+// OTP हमेशा नीचे लिखे ADMIN_EMAIL पर ही जाएगा, किसी और पर नहीं।
+const ADMIN_EMAIL = 'soransunita98@gmail.com';
+const APP_KEY = 'shivani-otp-2026';
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  let out;
+  if (p.key !== APP_KEY) out = { ok: false, err: 'key' };
+  else if (p.action === 'ping') out = { ok: true, email: mask_(ADMIN_EMAIL) };
+  else if (p.action === 'send') out = sendOtp_();
+  else if (p.action === 'verify') out = verifyOtp_(String(p.otp || ''));
+  else out = { ok: false, err: 'action' };
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function sendOtp_() {
+  const c = CacheService.getScriptCache();
+  if (c.get('cool')) return { ok: false, err: 'wait' };
+  const otp = String(Math.floor(100000 + Math.random() * 900000));
+  c.put('otp', otp, 600); c.put('tries', '0', 600); c.put('cool', '1', 60);
+  const html = '<div style="font-family:Arial,sans-serif;max-width:420px;margin:auto;border:1px solid #d1fae5;border-radius:14px;overflow:hidden">'
+    + '<div style="background:#065f46;color:#fff;padding:14px 18px;font-weight:bold">SHIVANI Passbook — Admin PIN रीसेट</div>'
+    + '<div style="padding:18px;color:#0f172a">आपका OTP है:<div style="font-size:30px;letter-spacing:8px;font-weight:bold;color:#065f46;margin:10px 0">' + otp + '</div>'
+    + 'यह 10 मिनट तक मान्य है। अगर आपने यह नहीं माँगा, तो इस ईमेल को अनदेखा करें।</div>'
+    + '<div style="padding:10px 18px;font-size:11px;color:#64748b;border-top:1px solid #e2e8f0">Developed by BOSC TECH &amp; EDU</div></div>';
+  MailApp.sendEmail({ to: ADMIN_EMAIL, subject: 'SHIVANI Passbook OTP: ' + otp, htmlBody: html, name: 'SHIVANI Passbook' });
+  return { ok: true, email: mask_(ADMIN_EMAIL) };
+}
+
+function verifyOtp_(otp) {
+  const c = CacheService.getScriptCache();
+  const saved = c.get('otp');
+  if (!saved) return { ok: false, err: 'expired' };
+  const t = Number(c.get('tries') || 0) + 1;
+  if (t > 5) { c.remove('otp'); return { ok: false, err: 'tries' }; }
+  c.put('tries', String(t), 600);
+  if (otp !== saved) return { ok: false, err: 'wrong', left: 5 - t };
+  c.remove('otp');
+  return { ok: true };
+}
+
+function mask_(m) { const [u, d] = m.split('@'); return u.slice(0, 2) + '***' + u.slice(-2) + '@' + d; }
+
+// पहली बार अनुमति देने के लिए इसे एक बार Run करें:
+function testSend() { sendOtp_(); }
